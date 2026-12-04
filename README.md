@@ -1,5 +1,8 @@
 # CCO-XAI — Extração de métricas e Random Forest para árvores arteriais CCO
 
+Esse projeto é um trabalho de conclusão de curso desenvolvido por ian.arantes1@gmail.com orientado pelo Prof. Dr. Rafael Alves Bonfim de Queiroz(rafael.queiroz@ufop.edu.br), pelo Departamento de Computação (DECOM) na Universidade Federal de Ouro Preto (UFOP).
+
+
 Este projeto transforma árvores arteriais 3D geradas pelo método **CCO (Constrained Constructive Optimization)** em uma base de dados tabular e treina modelos **Random Forest** sobre ela. O objetivo final do TCC é investigar, com **SHAP**, como os parâmetros do CCO influenciam as propriedades morfométricas e hemodinâmicas das árvores.
 
 Este README cobre as duas etapas que já estão implementadas:
@@ -15,23 +18,19 @@ A etapa de **SHAP** (Seção 7.8 do Guia de Implementação) está em `shap_anal
 ---
 
 ## Sumário
-0. [Autoria](#0-autoria)
 1. [Visão geral do pipeline](#1-visão-geral-do-pipeline)
 2. [Estrutura de pastas](#2-estrutura-de-pastas)
 3. [Instalação (Windows)](#3-instalação-windows)
 4. [Formato dos dados de entrada](#4-formato-dos-dados-de-entrada)
 5. [Etapa 1 — `compute_cco_metrics.py`](#5-etapa-1--compute_cco_metricspy)
 6. [Etapa 2 — `train_random_forest.py`](#6-etapa-2--train_random_forestpy)
-7. [Receitas prontas (copiar e colar)](#7-receitas-prontas-copiar-e-colar)
-8. [Hipóteses e convenções adotadas](#8-hipóteses-e-convenções-adotadas)
-9. [Limitações atuais](#9-limitações-atuais)
-10. [Solução de problemas](#10-solução-de-problemas)
-11. [Outros arquivos do projeto](#11-outros-arquivos-do-projeto)
+7. [Hipóteses e convenções adotadas](#8-hipóteses-e-convenções-adotadas)
+8. [Limitações atuais](#9-limitações-atuais)
+9. [Solução de problemas](#10-solução-de-problemas)
+10. [Outros arquivos do projeto](#11-outros-arquivos-do-projeto)
 
 ---
-## 0. Autoria
 
-Esse projeto é um trabalho de conclusão de curso desenvolvido por ian.arantes1@gmail.com orientado pelo Prof. Dr. Rafael Alves Bonfim de Queiroz(rafael.queiroz@ufop.edu.br), pelo Departamento de Computação (DECOM) na Universidade Federal de Ouro Preto (UFOP).
 
 
 ## 1. Visão geral do pipeline
@@ -577,45 +576,6 @@ Pontos importantes:
 - A aditividade (valor base + soma dos SHAP = predição) é conferida e impressa para cada propriedade.
 - Lê os CSVs do treinamento nos dois formatos (padrão ou `--decimal-brasileiro`).
 - Os valores SHAP descrevem o comportamento do **modelo**, não provam relações causais do CCO. Requer `pip install shap`.
-
----
-
-## 7. Receitas prontas (copiar e colar)
-
-Todas partem da pasta `scripts` com o ambiente virtual ativo.
-
-**Testar uma árvore:**
-```powershell
-python compute_cco_metrics.py --vtk "C:\Users\Ian(Modo Casual)\Documents\Projeto_CCO_XAI\data\vtk\Dados_CCO3D_Teste\M1_Nterm2\TreeNterm2_S1.vtk"
-```
-
-**CSV enxuto para abrir no Google Planilhas (pt-BR):**
-```powershell
-mkdir "C:\Users\Ian(Modo Casual)\Documents\Projeto_CCO_XAI\data\csv"
-python compute_cco_metrics.py --data-dir "C:\Users\Ian(Modo Casual)\Documents\Projeto_CCO_XAI\data\vtk\Dados_CCO3D_Teste" --output "C:\Users\Ian(Modo Casual)\Documents\Projeto_CCO_XAI\data\csv\base_reduzida.csv" --colunas reduzido --decimal-brasileiro
-```
-(O `mkdir` só é necessário na primeira vez.)
-
-**CSV completo para o treinamento:**
-```powershell
-python compute_cco_metrics.py --data-dir "C:\Users\Ian(Modo Casual)\Documents\Projeto_CCO_XAI\data\vtk\Dados_CCO3D_Teste" --output "C:\Users\Ian(Modo Casual)\Documents\Projeto_CCO_XAI\data\csv\base_completa.csv" --colunas completo --decimais -1
-```
-
-**Treinar os Random Forest:**
-```powershell
-python train_random_forest.py --input "C:\Users\Ian(Modo Casual)\Documents\Projeto_CCO_XAI\data\csv\base_completa.csv" --output-dir "C:\Users\Ian(Modo Casual)\Documents\Projeto_CCO_XAI\results\resultados_rf" --decimal-brasileiro
-```
-
-**Rodar sem validações (mais rápido):**
-```powershell
-python compute_cco_metrics.py --data-dir "..." --output base.csv --no-validate
-```
-
-**Ver todas as opções:**
-```powershell
-python compute_cco_metrics.py --help
-python train_random_forest.py --help
-```
 
 ---
 
