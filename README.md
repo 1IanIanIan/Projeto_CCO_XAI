@@ -15,7 +15,7 @@ A etapa de **SHAP** (Seção 7.8 do Guia de Implementação) está em `shap_anal
 ---
 
 ## Sumário
-
+0. [Autoria](#0-autoria)
 1. [Visão geral do pipeline](#1-visão-geral-do-pipeline)
 2. [Estrutura de pastas](#2-estrutura-de-pastas)
 3. [Instalação (Windows)](#3-instalação-windows)
@@ -26,10 +26,13 @@ A etapa de **SHAP** (Seção 7.8 do Guia de Implementação) está em `shap_anal
 8. [Hipóteses e convenções adotadas](#8-hipóteses-e-convenções-adotadas)
 9. [Limitações atuais](#9-limitações-atuais)
 10. [Solução de problemas](#10-solução-de-problemas)
-11. [Próximos passos](#11-próximos-passos)
-12. [Outros arquivos do projeto](#12-outros-arquivos-do-projeto)
+11. [Outros arquivos do projeto](#11-outros-arquivos-do-projeto)
 
 ---
+## 0. Autoria
+
+Esse projeto é um trabalho de conclusão de curso desenvolvido por ian.arantes1@gmail.com orientado pelo Prof. Dr. Rafael Alves Bonfim de Queiroz(rafael.queiroz@ufop.edu.br), pelo Departamento de Computação (DECOM) na Universidade Federal de Ouro Preto (UFOP).
+
 
 ## 1. Visão geral do pipeline
 
@@ -656,17 +659,9 @@ python train_random_forest.py --help
 
 ---
 
-## 11. Próximos passos
 
-1. **Planejamento experimental (LHS):** gerar 300–500 árvores variando µ, Nterm, Vperf, Pperf, Pterm, Q, γ e seed (Seção 2.2 do Guia).
-2. **Parâmetros por simulação:** fazer a Etapa 1 ler os parâmetros de cada árvore (hoje são valores únicos por execução).
-3. **Reexecutar Etapas 1 e 2** na base ampliada.
-4. **SHAP:** o `shap_analysis.py` já gera ranking global, resumo (beeswarm), dependência, interações e explicações locais (Seção 7.9 do Guia); falta incorporar os resultados à monografia.
-5. **Gráficos e tabelas** para a monografia (`figures/` e `tables/`).
 
----
-
-## 12. Outros arquivos do projeto
+## 11. Outros arquivos do projeto
 
 | Arquivo | Descrição |
 |---|---|
