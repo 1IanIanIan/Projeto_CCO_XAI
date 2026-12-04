@@ -3,7 +3,7 @@
 Esse projeto é um trabalho de conclusão de curso desenvolvido por ian.arantes1@gmail.com orientado pelo Prof. Dr. Rafael Alves Bonfim de Queiroz(rafael.queiroz@ufop.edu.br), pelo Departamento de Computação (DECOM) na Universidade Federal de Ouro Preto (UFOP).
 
 
-Este projeto transforma árvores arteriais 3D geradas pelo método **CCO (Constrained Constructive Optimization)** em uma base de dados tabular e treina modelos **Random Forest** sobre ela. O objetivo final do TCC é investigar, com **SHAP**, como os parâmetros do CCO influenciam as propriedades morfométricas e hemodinâmicas das árvores.
+O projeto transforma árvores arteriais 3D geradas pelo método **CCO (Constrained Constructive Optimization)** em uma base de dados tabular e treina modelos **Random Forest** sobre ela. O objetivo final do TCC é investigar, com **SHAP**, como os parâmetros do CCO influenciam as propriedades morfométricas e hemodinâmicas das árvores.
 
 Este README cobre as duas etapas que já estão implementadas:
 
@@ -95,7 +95,7 @@ Projeto_CCO_XAI/
 **Requisitos:** Python 3.8 ou mais recente (`python --version` para conferir).
 
 ```powershell
-cd "C:\Users\Ian(Modo Casual)\Documents\Projeto_CCO_XAI\scripts"
+cd "...\Projeto_CCO_XAI\scripts"
 
 # 1) criar o ambiente virtual (só na primeira vez)
 python -m venv venv
@@ -189,10 +189,10 @@ Aponte para a **pasta-mãe**; não é preciso listar as subpastas uma a uma.
 **Para as 500 simulações** (leva poucos segundos; `--resumo` evita imprimir 500 linhas):
 
 ```powershell
-python compute_cco_metrics.py --data-dir "C:\Users\Ian(Modo Casual)\Documents\Projeto_CCO_XAI\data\resultados" --output "C:\Users\Ian(Modo Casual)\Documents\Projeto_CCO_XAI\data\csv\base_500.csv" --colunas completo --decimais -1 --resumo
+python compute_cco_metrics.py --data-dir "C:...\Projeto_CCO_XAI\data\resultados" --output "C:...\Projeto_CCO_XAI\data\csv\base_500.csv" --colunas completo --decimais -1 --resumo
 ```
 
-> **Sempre coloque aspas nos caminhos.** Caminhos com espaço ou parênteses (como `Ian(Modo Casual)`) quebram o comando sem aspas.
+> **Sempre coloque aspas nos caminhos.** Caminhos com espaço ou parênteses quebram o comando sem aspas.
 
 ### 5.2 Argumentos
 
@@ -441,7 +441,7 @@ Nomes das propriedades no `banco`: `volume_mm3`, `comprimento_total_mm`, `raio_m
 **O que é o banco:** 500 árvores = **100 configurações × 5 seeds**. Variam `Pperf_mmHg`, `gamma`, `Q_ml_min`, `Nterm` (100 a 300) e `seed`. Ficam **fixos** `Pterm` (72 mmHg), a viscosidade (0,0036 Pa·s) e `Vperf` (10⁻⁴ m³): três dos oito parâmetros do Guia, que o modelo não consegue analisar. Como a `seed` também não entra no modelo, ele analisa apenas 4 dos 8 parâmetros. Informe isso na Metodologia.
 
 ```powershell
-python train_random_forest.py --input "C:\Users\Ian(Modo Casual)\Documents\Projeto_CCO_XAI\data\csv\banco_CCO_XAI_final.csv" --output-dir "C:\Users\Ian(Modo Casual)\Documents\Projeto_CCO_XAI\results\resultados_rf" --comparar-aleatorio --decimal-brasileiro
+python train_random_forest.py --input "C:...\Projeto_CCO_XAI\data\csv\banco_CCO_XAI_final.csv" --output-dir "C:...\Projeto_CCO_XAI\results\resultados_rf" --comparar-aleatorio --decimal-brasileiro
 ```
 
 **O que o script faz com esse banco:**
@@ -478,7 +478,7 @@ O teste tem só 20 configurações, então o R² de teste varia com a divisão (
 Alternativa ao `banco_CCO_XAI_final.csv`: gerar o CSV com o `compute_cco_metrics.py` (seção 5) a partir dos VTK e treinar nele. O `train_random_forest.py` reconhece o formato e, como o CSV traz `id_configuracao`, **mantém a divisão e a validação agrupadas por configuração**. Ele também retira do modelo os parâmetros constantes (`viscosity`, `perfusion_volume`, `terminal_pressure`), que ficam registrados no cabeçalho da saída.
 
 ```powershell
-python train_random_forest.py --input "C:\Users\Ian(Modo Casual)\Documents\Projeto_CCO_XAI\data\csv\base_500.csv" --output-dir "C:\Users\Ian(Modo Casual)\Documents\Projeto_CCO_XAI\results\resultados_rf_500" --comparar-aleatorio --decimal-brasileiro
+python train_random_forest.py --input "C:...\Projeto_CCO_XAI\data\csv\base_500.csv" --output-dir "C:...\Projeto_CCO_XAI\results\resultados_rf_500" --comparar-aleatorio --decimal-brasileiro
 ```
 
 Diferenças em relação ao `banco`:
