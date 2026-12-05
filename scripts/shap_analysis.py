@@ -3,22 +3,7 @@
 """
 shap_analysis.py
 ==================
-Projeto CCO-XAI — Interpretação dos modelos Random Forest com SHAP (Guia de Implementação,
-Seções 7.8 e 7.9; Projeto de Pesquisa, Etapa 7; Checklist, Etapa 6).
 
-Lê os modelos salvos por train_random_forest.py (rf_<propriedade>.joblib), calcula os
-valores SHAP com shap.TreeExplainer e produz, para cada propriedade de saída:
-
-  1. Importância global: média do |SHAP| de cada variável (gráfico de barras e mapa de calor);
-  2. Resumo ("beeswarm"): magnitude, sinal e heterogeneidade das contribuições;
-  3. Direção do efeito: se aumentar uma variável tende a aumentar ou reduzir a propriedade;
-  4. Gráficos de dependência: valor SHAP em função do valor de cada variável;
-  5. Interações entre variáveis (opcional, --interacoes);
-  6. Explicações locais (waterfall) para as configurações de menor e de maior valor previsto;
-  7. Comparação do ranking SHAP com a importância por impureza (MDI) do Random Forest.
-
-Os valores SHAP descrevem o comportamento do MODELO preditivo. Eles não provam, sozinhos,
-relações causais ou mecanismos físicos do CCO.
 
 Dados explicados: uma linha por CONFIGURAÇÃO. Como a seed não é entrada do modelo, as 5
 árvores de uma configuração têm as mesmas entradas e, portanto, os mesmos valores SHAP;
