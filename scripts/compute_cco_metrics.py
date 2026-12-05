@@ -4,24 +4,6 @@
 compute_cco_metrics.py
 =======================
 
-Projeto CCO-XAI — Extração de propriedades morfométricas e hemodinâmicas
-de árvores arteriais 3D geradas pelo método CCO (Constrained Constructive
-Optimization), a partir dos arquivos VTK descritos no README dos dados
-(pastas M1_NtermXXX/TreeNtermXXX_S1.vtk).
-
-Calcula as 5 propriedades selecionadas no Guia de Implementação (Seção 6.9):
-    1. Volume intravascular total   (V_total)
-    2. Comprimento total da árvore  (L_total)
-    3. Raio médio                   (r_medio)
-    4. Resistência equivalente      (R_eq)
-    5. Tensão média de cisalhamento (tau_medio)
-
-Também calcula a ordem de Strahler e o nível de bifurcação de cada segmento,
-além da profundidade máxima da árvore, e valida os resultados contra os
-arquivos de referência do próprio conjunto de dados:
-    - VolumeTreeXXX.txt                (Etapa 7 do README)
-    - Metrica1_ArvoreXXX_3D.txt        (Etapa 8 do README — raio e nível)
-    - ArvoreXXX_StrahlerOrders.txt     (Etapa 9 do README)
 
 Uso
 ---
