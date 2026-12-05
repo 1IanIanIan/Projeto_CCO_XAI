@@ -3,15 +3,6 @@
 """
 train_random_forest.py
 ========================
-Projeto CCO-XAI — Etapa 5: Random Forest (Checklist, Projeto de Pesquisa 15.5-15.6
-e Guia de Implementação 7.4-7.7 e cronograma de outubro).
-
-Fluxo, na ordem do Checklist e do Guia:
-  1. Dividir treinamento (80%) e teste (20%);
-  2. Otimizar os hiperparâmetros por validação cruzada, usando SÓ o treino;
-  3. Treinar um Random Forest independente para cada propriedade de saída;
-  4. Avaliar no conjunto de teste: MAE, MSE, RMSE e R²;
-  5. Salvar os modelos, as métricas e os gráficos observado x predito.
 
 Reconhece dois formatos de CSV (detecção automática):
   - "banco":   banco_CCO_XAI_final.csv (100 configurações x 5 seeds; a seed não é entrada
